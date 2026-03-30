@@ -11,9 +11,17 @@ jobs:
     container:
       image: node:20
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v4 # Just downloads the code
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4 # This is the tool that understands "node-version"
         with:
           node-version: 20
+
+      - name: Run a test
+        run: node -v
+          
       - run: npm ci
       - run: npm test
       - run: npm run build
